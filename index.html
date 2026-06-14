@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenSteps — Take Action. Earn Rewards. Save the Planet.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="light-mode" data-page="landing">
+
+<!-- ─────────────────────────────────────────────
+     LOADING SCREEN
+───────────────────────────────────────────── -->
+<div id="loadingScreen" class="loading-screen">
+  <div class="loading-logo">
+    <span class="logo-leaf">🌿</span>
+    <span class="logo-text">GreenSteps</span>
+  </div>
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+</div>
+
+<!-- ─────────────────────────────────────────────
+     SIDEBAR NAVIGATION
+───────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo" onclick="navigate('landing')">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-label">GreenSteps</span>
+    </div>
+    <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">✕</button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-item" data-page="landing"    onclick="navigate('landing')">
+      <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+    </a>
+    <a class="nav-item" data-page="dashboard"  onclick="navigate('dashboard')">
+      <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+    </a>
+    <a class="nav-item" data-page="community"  onclick="navigate('community')">
+      <span class="nav-icon">🌐</span><span class="nav-label">Community</span>
+    </a>
+    <a class="nav-item" data-page="upload"     onclick="navigate('upload')">
+      <span class="nav-icon">📤</span><span class="nav-label">Upload Activity</span>
+    </a>
+    <a class="nav-item" data-page="leaderboard" onclick="navigate('leaderboard')">
+      <span class="nav-icon">🏆</span><span class="nav-label">Leaderboard</span>
+    </a>
+    <a class="nav-item" data-page="organizations" onclick="navigate('organizations')">
+      <span class="nav-icon">🏢</span><span class="nav-label">Organizations</span>
+    </a>
+    <a class="nav-item" data-page="rewards"    onclick="navigate('rewards')">
+      <span class="nav-icon">🎁</span><span class="nav-label">Rewards</span>
+    </a>
+    <a class="nav-item" data-page="marketplace" onclick="navigate('marketplace')">
+      <span class="nav-icon">🛍️</span><span class="nav-label">Marketplace</span>
+    </a>
+    <a class="nav-item" data-page="profile"    onclick="navigate('profile')">
+      <span class="nav-icon">👤</span><span class="nav-label">Profile</span>
+    </a>
+    <a class="nav-item" data-page="settings"   onclick="navigate('settings')">
+      <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">
+      <span class="toggle-icon">🌙</span>
+      <span class="toggle-label">Dark Mode</span>
+    </button>
+    <div class="sidebar-user" onclick="navigate('profile')">
+      <img src="https://i.pravatar.cc/40?img=11" alt="Avatar" class="sidebar-avatar" />
+      <div>
+        <div class="sidebar-name">Ayaan Khan</div>
+        <div class="sidebar-pts">2,340 pts</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Sidebar overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ─────────────────────────────────────────────
+     TOP BAR
+───────────────────────────────────────────── -->
+<header class="topbar" id="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="topbar-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="Search activities, users…" class="search-input" />
+  </div>
+  <div class="topbar-actions">
+    <button class="notif-btn" onclick="toggleNotifications()" aria-label="Notifications">
+      🔔 <span class="notif-badge">3</span>
+    </button>
+    <img src="https://i.pravatar.cc/36?img=11" class="topbar-avatar" onclick="navigate('profile')" alt="Profile" />
+  </div>
+</header>
+
+<!-- Notifications panel -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">Notifications</div>
+  <div class="notif-item"><span class="notif-dot green"></span> You earned 50 pts for river cleanup!</div>
+  <div class="notif-item"><span class="notif-dot blue"></span> EcoWarriors liked your post.</div>
+  <div class="notif-item"><span class="notif-dot orange"></span> New challenge: Plant 5 trees this week.</div>
+</div>
+
+<!-- ─────────────────────────────────────────────
+     PAGE WRAPPERS
+───────────────────────────────────────────── -->
+<main class="main-content" id="mainContent">
+
+  <!-- ══════════════ 1. LANDING PAGE ══════════════ -->
+  <section class="page" id="page-landing">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-bg-blobs">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">🌍 Join 180,000+ Eco Warriors</div>
+        <h1 class="hero-title">Take Action.<br><span class="accent">Earn Rewards.</span><br>Save the Planet.</h1>
+        <p class="hero-sub">GreenSteps turns everyday environmental actions into verified impact—backed by community, gamified rewards, and real-world change.</p>
+        <div class="hero-cta-group">
+          <button class="btn-primary" onclick="navigate('register')">Start Your Journey →</button>
+          <button class="btn-ghost" onclick="navigate('community')">Explore Community</button>
+        </div>
+        <div class="hero-badges-row">
+          <span class="hero-stat-chip">🌳 84,200 Trees</span>
+          <span class="hero-stat-chip">🗑️ 2.1M kg Waste</span>
+          <span class="hero-stat-chip">💧 340K L Water</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-float glass-card">
+          <div class="hcf-top">
+            <img src="https://i.pravatar.cc/32?img=5" alt="" />
+            <div>
+              <b>Priya Sharma</b>
+              <small>River Cleanup • Mumbai</small>
+            </div>
+            <span class="pts-pill">+80 pts</span>
+          </div>
+          <div class="hcf-imgs">
+            <div class="hcf-img before" style="background:linear-gradient(135deg,#8B7355,#6B8E5A)">BEFORE</div>
+            <div class="hcf-img after"  style="background:linear-gradient(135deg,#4CAF50,#2E7D32)">AFTER</div>
+          </div>
+          <div class="hcf-bottom">
+            ❤️ 142 &nbsp; 💬 23 &nbsp; 🌿 Verified
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission -->
+    <div class="section mission-section">
+      <div class="section-eyebrow">Our Mission</div>
+      <h2 class="section-title">Turning small steps into<br>planetary leaps</h2>
+      <p class="section-sub">Every piece of trash picked up, every tree planted, every litre of water saved is a step forward. GreenSteps records, rewards, and amplifies your impact through verified proof and community accountability.</p>
+      <div class="mission-pillars">
+        <div class="pillar glass-card">
+          <div class="pillar-icon">✅</div>
+          <h3>Verified Impact</h3>
+          <p>Before/after photo evidence and GPS data ensure every action is real and traceable.</p>
+        </div>
+        <div class="pillar glass-card">
+          <div class="pillar-icon">🎮</div>
+          <h3>Gamified Rewards</h3>
+          <p>Earn points, unlock badges, and redeem real-world eco coupons for your green deeds.</p>
+        </div>
+        <div class="pillar glass-card">
+          <div class="pillar-icon">🤝</div>
+          <h3>Community Power</h3>
+          <p>Collaborate with local organizations, compete on leaderboards, and inspire others.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="section features-section">
+      <div class="section-eyebrow">Features</div>
+      <h2 class="section-title">Everything you need to act</h2>
+      <div class="features-grid">
+        <div class="feature-card glass-card">
+          <span class="feat-icon">📸</span>
+          <h4>Photo Proof Upload</h4>
+          <p>Submit before/after images with GPS stamp to earn verified activity points.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <span class="feat-icon">🏆</span>
+          <h4>Live Leaderboard</h4>
+          <p>Compete with eco warriors globally and locally. Rise through the ranks.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <span class="feat-icon">🎁</span>
+          <h4>Eco Rewards</h4>
+          <p>Redeem points for discounts on sustainable products and plantation certificates.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <span class="feat-icon">🌐</span>
+          <h4>Community Feed</h4>
+          <p>Like, comment, and share environmental wins in a social feed built for impact.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <span class="feat-icon">🏢</span>
+          <h4>Organizations</h4>
+          <p>Join NGOs, corporations, and local groups amplifying collective environmental action.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <span class="feat-icon">🛍️</span>
+          <h4>Eco Marketplace</h4>
+          <p>Browse and buy curated sustainable products rated by real environmental impact.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="section stats-section">
+      <div class="section-eyebrow">Impact By Numbers</div>
+      <h2 class="section-title">Our collective footprint</h2>
+      <div class="stats-grid">
+        <div class="stat-block glass-card">
+          <div class="stat-num" data-target="180000">0</div>
+          <div class="stat-label">Active Warriors</div>
+        </div>
+        <div class="stat-block glass-card">
+          <div class="stat-num" data-target="84200">0</div>
+          <div class="stat-label">Trees Planted</div>
+        </div>
+        <div class="stat-block glass-card">
+          <div class="stat-num" data-target="2100000">0</div>
+          <div class="stat-label">kg Waste Removed</div>
+        </div>
+        <div class="stat-block glass-card">
+          <div class="stat-num" data-target="12400">0</div>
+          <div class="stat-label">Cleanups Done</div>
+        </div>
+        <div class="stat-block glass-card">
+          <div class="stat-num" data-target="340">0</div>
+          <div class="stat-label">Partner Organizations</div>
+        </div>
+        <div class="stat-block glass-card">
+          <div class="stat-num" data-target="95">0</div>
+          <div class="stat-label">Countries Reached</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="section cta-section glass-card">
+      <div class="cta-leaf-bg">🌿</div>
+      <h2>Ready to make your mark?</h2>
+      <p>Join 180,000 eco warriors already creating verified environmental impact—one step at a time.</p>
+      <div class="cta-btns">
+        <button class="btn-primary large" onclick="navigate('register')">Create Free Account</button>
+        <button class="btn-ghost large" onclick="navigate('login')">Sign In</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-brand">
+        <span class="footer-logo">🌿 GreenSteps</span>
+        <p>Empowering individuals and communities to protect our planet, one verified step at a time.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Platform</h5>
+          <a href="#">Community</a>
+          <a href="#">Leaderboard</a>
+          <a href="#">Marketplace</a>
+          <a href="#">Rewards</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="#">About Us</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Partners</a>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 GreenSteps Inc. All rights reserved. 🌍</div>
+    </footer>
+  </section>
+
+  <!-- ══════════════ 2. LOGIN PAGE ══════════════ -->
+  <section class="page auth-page" id="page-login">
+    <div class="auth-container">
+      <div class="auth-brand" onclick="navigate('landing')">🌿 GreenSteps</div>
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-sub">Sign in to continue your eco journey</p>
+      <div class="auth-card glass-card">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" class="form-input" id="loginPass" />
+          <span class="pass-toggle" onclick="togglePass('loginPass')">👁️</span>
+        </div>
+        <a class="forgot-link" href="#">Forgot Password?</a>
+        <button class="btn-primary full" onclick="navigate('dashboard')">Sign In →</button>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="btn-ghost full" onclick="navigate('register')">Create Account</button>
+      </div>
+      <p class="auth-back" onclick="navigate('landing')">← Back to Home</p>
+    </div>
+  </section>
+
+  <!-- ══════════════ 3. REGISTER PAGE ══════════════ -->
+  <section class="page auth-page" id="page-register">
+    <div class="auth-container wide">
+      <div class="auth-brand" onclick="navigate('landing')">🌿 GreenSteps</div>
+      <h2 class="auth-title">Join the movement</h2>
+      <p class="auth-sub">Create your free eco warrior account</p>
+      <div class="auth-card glass-card">
+        <div class="account-type-toggle">
+          <button class="type-btn active" data-type="individual">👤 Individual</button>
+          <button class="type-btn" data-type="org">🏢 Organization</button>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Ayaan Khan" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" placeholder="@ecowarrior" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" class="form-input" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••" class="form-input" id="regPass" />
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" placeholder="••••••••" class="form-input" id="regPassC" />
+          </div>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="terms" />
+          <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+        <button class="btn-primary full" onclick="navigate('dashboard')">Create Account →</button>
+        <div class="auth-divider"><span>Already have an account?</span></div>
+        <button class="btn-ghost full" onclick="navigate('login')">Sign In</button>
+      </div>
+      <p class="auth-back" onclick="navigate('landing')">← Back to Home</p>
+    </div>
+  </section>
+
+  <!-- ══════════════ 4. DASHBOARD ══════════════ -->
+  <section class="page inner-page" id="page-dashboard">
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <p class="page-desc">Track your environmental journey</p>
+    </div>
+
+    <!-- Profile Banner -->
+    <div class="dash-profile glass-card">
+      <div class="dash-profile-bg"></div>
+      <img src="https://i.pravatar.cc/90?img=11" class="dash-avatar" alt="Profile" />
+      <div class="dash-info">
+        <h2>Ayaan Khan <span class="verified-badge">✅</span></h2>
+        <p class="dash-username">@ayaan_eco · Mumbai, India</p>
+        <p class="dash-bio">Passionate about rivers & forests. Let's heal Earth together 🌊🌳</p>
+      </div>
+      <div class="dash-score-pill">
+        <span class="eco-score-num">92</span>
+        <span class="eco-score-label">Eco Score</span>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stat-cards-grid">
+      <div class="stat-card glass-card green">
+        <span class="sc-icon">⭐</span>
+        <div class="sc-val">2,340</div>
+        <div class="sc-lbl">Total Points</div>
+        <div class="sc-trend">↑ 120 this week</div>
+      </div>
+      <div class="stat-card glass-card teal">
+        <span class="sc-icon">🌳</span>
+        <div class="sc-val">47</div>
+        <div class="sc-lbl">Trees Planted</div>
+        <div class="sc-trend">↑ 3 this month</div>
+      </div>
+      <div class="stat-card glass-card blue">
+        <span class="sc-icon">🗑️</span>
+        <div class="sc-val">18</div>
+        <div class="sc-lbl">Cleanups Done</div>
+        <div class="sc-trend">↑ 2 this week</div>
+      </div>
+      <div class="stat-card glass-card orange">
+        <span class="sc-icon">✅</span>
+        <div class="sc-val">83</div>
+        <div class="sc-lbl">Activities Total</div>
+        <div class="sc-trend">Top 5% globally</div>
+      </div>
+    </div>
+
+    <!-- Progress & Chart -->
+    <div class="dash-row">
+      <div class="glass-card dash-progress">
+        <h3 class="card-title">Monthly Goals</h3>
+        <div class="prog-item">
+          <div class="prog-label"><span>Tree Plantation</span><span>8/10</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="width:80%;background:var(--green)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label"><span>Garbage Cleanup</span><span>5/8</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="width:62%;background:#2196F3"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label"><span>Water Conservation</span><span>3/5</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="width:60%;background:#009688"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label"><span>River Cleanup</span><span>2/4</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="width:50%;background:#FF9800"></div></div>
+        </div>
+      </div>
+      <div class="glass-card dash-impact">
+        <h3 class="card-title">Impact Overview</h3>
+        <canvas id="impactChart" width="300" height="220"></canvas>
+      </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="glass-card">
+      <h3 class="card-title">Recent Activities</h3>
+      <div class="activity-list">
+        <div class="activity-row">
+          <span class="act-icon">🌊</span>
+          <div class="act-info">
+            <b>River Cleanup — Ulhas River</b>
+            <small>2 hours ago</small>
+          </div>
+          <span class="act-pts">+80 pts</span>
+        </div>
+        <div class="activity-row">
+          <span class="act-icon">🌳</span>
+          <div class="act-info">
+            <b>Tree Plantation — Sanjay Gandhi Park</b>
+            <small>Yesterday</small>
+          </div>
+          <span class="act-pts">+60 pts</span>
+        </div>
+        <div class="activity-row">
+          <span class="act-icon">🗑️</span>
+          <div class="act-info">
+            <b>Beach Cleanup — Juhu Beach</b>
+            <small>3 days ago</small>
+          </div>
+          <span class="act-pts">+50 pts</span>
+        </div>
+        <div class="activity-row">
+          <span class="act-icon">💧</span>
+          <div class="act-info">
+            <b>Water Conservation Drive</b>
+            <small>5 days ago</small>
+          </div>
+          <span class="act-pts">+40 pts</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 5. UPLOAD ACTIVITY ══════════════ -->
+  <section class="page inner-page" id="page-upload">
+    <div class="page-header">
+      <h1>Upload Activity</h1>
+      <p class="page-desc">Submit proof of your eco action and earn points</p>
+    </div>
+    <div class="upload-grid">
+      <div class="upload-main glass-card">
+        <h3 class="card-title">Activity Details</h3>
+        <div class="form-group">
+          <label>Activity Type</label>
+          <select class="form-input form-select">
+            <option value="">Select an activity…</option>
+            <option>🗑️ Garbage Cleanup</option>
+            <option>🌳 Tree Plantation</option>
+            <option>🌊 River Cleanup</option>
+            <option>🛣️ Road Repair Report</option>
+            <option>💧 Water Conservation</option>
+            <option>♻️ Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Caption / Description</label>
+          <textarea class="form-input form-textarea" placeholder="Describe what you did and why it matters…"></textarea>
+        </div>
+        <div class="upload-images">
+          <div class="upload-zone" id="beforeZone" onclick="this.querySelector('input').click()">
+            <input type="file" accept="image/*" hidden onchange="previewFile(this,'beforePreview')" />
+            <div class="uz-inner" id="beforePreview">
+              <span class="uz-icon">📷</span>
+              <span>Before Image</span>
+              <small>Click to upload</small>
+            </div>
+          </div>
+          <div class="upload-zone" id="afterZone" onclick="this.querySelector('input').click()">
+            <input type="file" accept="image/*" hidden onchange="previewFile(this,'afterPreview')" />
+            <div class="uz-inner" id="afterPreview">
+              <span class="uz-icon">🖼️</span>
+              <span>After Image</span>
+              <small>Click to upload</small>
+            </div>
+          </div>
+        </div>
+        <div class="upload-zone video-zone" onclick="this.querySelector('input').click()">
+          <input type="file" accept="video/*" hidden />
+          <span class="uz-icon">🎬</span>
+          <span>Video Proof (optional)</span>
+          <small>MP4, MOV up to 100MB</small>
+        </div>
+        <button class="btn-primary full" onclick="showSubmitSuccess()">Submit Activity →</button>
+      </div>
+      <div class="upload-side">
+        <div class="glass-card gps-card">
+          <h3 class="card-title">📍 GPS Location</h3>
+          <div class="gps-map-placeholder">
+            <div class="gps-map-inner">
+              <div class="gps-pin">📍</div>
+              <p>Mumbai, Maharashtra</p>
+              <small>19.0760° N, 72.8777° E</small>
+              <button class="btn-ghost small" style="margin-top:12px">Refresh Location</button>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card points-preview">
+          <h3 class="card-title">Points Preview</h3>
+          <div class="pts-breakdown">
+            <div class="pts-row"><span>Base Activity</span><span class="pts-val">+40</span></div>
+            <div class="pts-row"><span>Photo Proof</span><span class="pts-val">+20</span></div>
+            <div class="pts-row"><span>GPS Verified</span><span class="pts-val">+10</span></div>
+            <div class="pts-row total"><span>Estimated Total</span><span class="pts-val">+70 pts</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Success toast -->
+    <div class="submit-toast" id="submitToast">🎉 Activity submitted! +70 points earned!</div>
+  </section>
+
+  <!-- ══════════════ 6. COMMUNITY FEED ══════════════ -->
+  <section class="page inner-page" id="page-community">
+    <div class="page-header">
+      <h1>Community Feed</h1>
+      <p class="page-desc">See what eco warriors are doing around the world</p>
+    </div>
+    <div class="feed-layout">
+      <div class="feed-main" id="feedMain">
+        <!-- Posts injected by JS -->
+      </div>
+      <div class="feed-sidebar">
+        <div class="glass-card trending-card">
+          <h4 class="card-title">🔥 Trending Tags</h4>
+          <div class="tag-list">
+            <span class="tag">#RiverClean</span>
+            <span class="tag">#PlantATree</span>
+            <span class="tag">#ZeroWaste</span>
+            <span class="tag">#BeachDay</span>
+            <span class="tag">#EcoWarrior</span>
+            <span class="tag">#GreenIndia</span>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h4 class="card-title">🌟 Top Warriors This Week</h4>
+          <div class="mini-lb">
+            <div class="mlb-row"><img src="https://i.pravatar.cc/30?img=1" /><span>Rahul Mehta</span><b>820 pts</b></div>
+            <div class="mlb-row"><img src="https://i.pravatar.cc/30?img=5" /><span>Priya Sharma</span><b>780 pts</b></div>
+            <div class="mlb-row"><img src="https://i.pravatar.cc/30?img=9" /><span>Arjun Patel</span><b>740 pts</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 7. LEADERBOARD ══════════════ -->
+  <section class="page inner-page" id="page-leaderboard">
+    <div class="page-header">
+      <h1>Leaderboard</h1>
+      <p class="page-desc">Top eco warriors making the biggest impact</p>
+    </div>
+    <div class="lb-podium">
+      <div class="podium-item second glass-card">
+        <img src="https://i.pravatar.cc/64?img=5" alt="" />
+        <div class="podium-badge">🥈</div>
+        <b>Priya Sharma</b>
+        <span>18,240 pts</span>
+      </div>
+      <div class="podium-item first glass-card">
+        <img src="https://i.pravatar.cc/80?img=1" alt="" />
+        <div class="podium-badge">🥇</div>
+        <b>Rahul Mehta</b>
+        <span>24,580 pts</span>
+      </div>
+      <div class="podium-item third glass-card">
+        <img src="https://i.pravatar.cc/64?img=9" alt="" />
+        <div class="podium-badge">🥉</div>
+        <b>Arjun Patel</b>
+        <span>15,920 pts</span>
+      </div>
+    </div>
+    <div class="glass-card lb-table-card">
+      <table class="lb-table">
+        <thead>
+          <tr><th>Rank</th><th>Warrior</th><th>Points</th><th>Impact Score</th><th>Activities</th></tr>
+        </thead>
+        <tbody id="lbTbody">
+          <!-- Injected by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════ 8. ORGANIZATIONS ══════════════ -->
+  <section class="page inner-page" id="page-organizations">
+    <div class="page-header">
+      <h1>Organizations</h1>
+      <p class="page-desc">Partner with groups amplifying collective impact</p>
+    </div>
+    <div class="org-grid" id="orgGrid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ══════════════ 9. REWARDS ══════════════ -->
+  <section class="page inner-page" id="page-rewards">
+    <div class="page-header">
+      <h1>Rewards</h1>
+      <p class="page-desc">Redeem your eco points for real-world benefits</p>
+    </div>
+    <div class="rewards-banner glass-card">
+      <div>
+        <div class="rw-pts-label">Your Points</div>
+        <div class="rw-pts-num">2,340</div>
+      </div>
+      <div class="rw-pts-visual">⭐</div>
+    </div>
+    <h3 class="section-label">Available Coupons</h3>
+    <div class="coupons-grid" id="couponsGrid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ══════════════ 10. MARKETPLACE ══════════════ -->
+  <section class="page inner-page" id="page-marketplace">
+    <div class="page-header">
+      <h1>Eco Marketplace</h1>
+      <p class="page-desc">Shop certified sustainable products</p>
+    </div>
+    <div class="market-cats" id="marketCats">
+      <button class="cat-btn active" data-cat="all">All</button>
+      <button class="cat-btn" data-cat="bottles">Reusable Bottles</button>
+      <button class="cat-btn" data-cat="bamboo">Bamboo Products</button>
+      <button class="cat-btn" data-cat="solar">Solar Gadgets</button>
+      <button class="cat-btn" data-cat="recycled">Recycled Products</button>
+      <button class="cat-btn" data-cat="organic">Organic Products</button>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ══════════════ 11. PROFILE ══════════════ -->
+  <section class="page inner-page" id="page-profile">
+    <div class="profile-cover glass-card">
+      <div class="profile-cover-bg"></div>
+      <img src="https://i.pravatar.cc/100?img=11" class="profile-avatar" alt="Profile" />
+      <div class="profile-meta">
+        <h2>Ayaan Khan <span class="badge-chip">🌿 Eco Hero</span></h2>
+        <p class="profile-handle">@ayaan_eco · Mumbai, India</p>
+        <p class="profile-bio">"The Earth does not belong to us, we belong to the Earth." 🌍</p>
+        <div class="profile-stats-row">
+          <span><b>83</b> Activities</span>
+          <span><b>241</b> Followers</span>
+          <span><b>118</b> Following</span>
+        </div>
+      </div>
+      <button class="btn-primary" style="align-self:flex-start;margin-top:auto">Edit Profile</button>
+    </div>
+
+    <div class="profile-grid">
+      <div>
+        <div class="glass-card">
+          <h3 class="card-title">Environmental Stats</h3>
+          <div class="env-stats">
+            <div class="env-stat"><span class="es-val">47</span><span class="es-lbl">Trees Planted</span></div>
+            <div class="env-stat"><span class="es-val">18</span><span class="es-lbl">Cleanups</span></div>
+            <div class="env-stat"><span class="es-val">2,340</span><span class="es-lbl">Points</span></div>
+            <div class="env-stat"><span class="es-val">92</span><span class="es-lbl">Eco Score</span></div>
+          </div>
+        </div>
+        <div class="glass-card" style="margin-top:16px">
+          <h3 class="card-title">Achievements</h3>
+          <div class="achievements-grid">
+            <div class="ach-item earned" title="Planted 10+ trees">🌳<span>Forest Friend</span></div>
+            <div class="ach-item earned" title="10 cleanups">🗑️<span>Cleanup Hero</span></div>
+            <div class="ach-item earned" title="Top 100">🏆<span>Top 100</span></div>
+            <div class="ach-item earned" title="50 activities">⚡<span>Powerhouse</span></div>
+            <div class="ach-item" title="100 activities">🔥<span>Legend</span></div>
+            <div class="ach-item" title="Plant 100 trees">🌲<span>Forest King</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card">
+        <h3 class="card-title">Recent Activities</h3>
+        <div class="activity-list">
+          <div class="activity-row"><span class="act-icon">🌊</span><div class="act-info"><b>River Cleanup</b><small>2 hours ago</small></div><span class="act-pts">+80</span></div>
+          <div class="activity-row"><span class="act-icon">🌳</span><div class="act-info"><b>Tree Plantation</b><small>Yesterday</small></div><span class="act-pts">+60</span></div>
+          <div class="activity-row"><span class="act-icon">🗑️</span><div class="act-info"><b>Beach Cleanup</b><small>3 days ago</small></div><span class="act-pts">+50</span></div>
+          <div class="activity-row"><span class="act-icon">💧</span><div class="act-info"><b>Water Drive</b><small>5 days ago</small></div><span class="act-pts">+40</span></div>
+          <div class="activity-row"><span class="act-icon">🌳</span><div class="act-info"><b>Tree Plantation</b><small>1 week ago</small></div><span class="act-pts">+60</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SETTINGS PAGE ══════════════ -->
+  <section class="page inner-page" id="page-settings">
+    <div class="page-header">
+      <h1>Settings</h1>
+      <p class="page-desc">Manage your account and preferences</p>
+    </div>
+    <div class="settings-grid">
+      <div class="glass-card">
+        <h3 class="card-title">Account</h3>
+        <div class="form-group"><label>Display Name</label><input type="text" class="form-input" value="Ayaan Khan" /></div>
+        <div class="form-group"><label>Username</label><input type="text" class="form-input" value="@ayaan_eco" /></div>
+        <div class="form-group"><label>Email</label><input type="email" class="form-input" value="ayaan@example.com" /></div>
+        <div class="form-group"><label>Bio</label><textarea class="form-input form-textarea" style="height:80px">Passionate about rivers & forests.</textarea></div>
+        <button class="btn-primary">Save Changes</button>
+      </div>
+      <div>
+        <div class="glass-card" style="margin-bottom:16px">
+          <h3 class="card-title">Appearance</h3>
+          <div class="setting-row">
+            <span>Dark Mode</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="darkToggleSetting" onchange="toggleDark()" />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span>Notifications</span>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span>Email Digest</span>
+            <label class="toggle-switch">
+              <input type="checkbox" />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Privacy</h3>
+          <div class="setting-row">
+            <span>Public Profile</span>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span>Show Location</span>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main><!-- /main-content -->
+
+<script src="script.js"></script>
+</body>
+</html>
